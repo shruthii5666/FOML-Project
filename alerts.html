@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regional Alerts - FarmAssist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">FarmAssist</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="scheduler.html" class="nav-link">Scheduler</a>
+                </li>
+                <li class="nav-item">
+                    <a href="alerts.html" class="nav-link active">Alerts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Regional Aphid Alerts
+                </h1>
+                <p class="page-subtitle">Monitor pest risk levels across different regions</p>
+                <button id="refreshAlerts" class="refresh-btn">
+                    <i class="fas fa-sync-alt"></i>
+                    Refresh Alerts
+                </button>
+            </div>
+        </section>
+
+        <section class="alerts-section">
+            <div class="container">
+                <!-- Alert Summary -->
+                <div class="alert-summary">
+                    <div class="summary-card">
+                        <div class="summary-item high-risk">
+                            <div class="summary-icon">🔴</div>
+                            <div class="summary-info">
+                                <span class="summary-number" id="highRiskCount">0</span>
+                                <span class="summary-label">High Risk</span>
+                            </div>
+                        </div>
+                        <div class="summary-item medium-risk">
+                            <div class="summary-icon">🟡</div>
+                            <div class="summary-info">
+                                <span class="summary-number" id="mediumRiskCount">0</span>
+                                <span class="summary-label">Medium Risk</span>
+                            </div>
+                        </div>
+                        <div class="summary-item low-risk">
+                            <div class="summary-icon">🟢</div>
+                            <div class="summary-info">
+                                <span class="summary-number" id="lowRiskCount">0</span>
+                                <span class="summary-label">Low Risk</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-bar"></i>
+                            Risk Distribution
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="riskChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <h3 class="chart-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Regional Overview
+                        </h3>
+                        <div class="chart-container">
+                            <canvas id="pieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Districts Grid -->
+                <div class="districts-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-map"></i>
+                        District Risk Levels
+                    </h2>
+                    
+                    <div id="districtsGrid" class="districts-grid">
+                        <!-- Districts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Emergency Contacts -->
+                <div class="emergency-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-phone"></i>
+                        Emergency Contacts
+                    </h3>
+                    <div class="contacts-grid">
+                        <div class="contact-card">
+                            <i class="fas fa-user-md"></i>
+                            <h4>Agricultural Officer</h4>
+                            <p>+91 98765 43210</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-seedling"></i>
+                            <h4>Pest Control Expert</h4>
+                            <p>+91 87654 32109</p>
+                        </div>
+                        <div class="contact-card">
+                            <i class="fas fa-ambulance"></i>
+                            <h4>Emergency Helpline</h4>
+                            <p>1800-123-4567</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FarmAssist | Sustainable Farming with AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmAssist - AI-Powered Crop Protection</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">FarmAssist</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="scheduler.html" class="nav-link">Scheduler</a>
+                </li>
+                <li class="nav-item">
+                    <a href="alerts.html" class="nav-link">Alerts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <h1 class="hero-title">AI-Powered Crop Protection Dashboard</h1>
+                <p class="hero-subtitle">Predict pest risks and protect your crops with smart farming technology</p>
+            </div>
+        </section>
+
+        <!-- Dashboard Section -->
+        <section class="dashboard-section">
+            <div class="container">
+                <div class="dashboard-grid">
+                    <!-- Prediction Card -->
+                    <div class="prediction-card">
+                        <h2 class="card-title">
+                            <i class="fas fa-bug"></i>
+                            Aphid Risk Prediction
+                        </h2>
+                        
+                        <form id="predictionForm" class="prediction-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="temperature">Temperature (°C)</label>
+                                    <input type="number" id="temperature" name="temperature" min="-10" max="50" step="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="humidity">Humidity (%)</label>
+                                    <input type="number" id="humidity" name="humidity" min="0" max="100" step="0.1" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="rainfall">Rainfall (mm)</label>
+                                    <input type="number" id="rainfall" name="rainfall" min="0" max="1000" step="0.1" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="windSpeed">Wind Speed (km/h)</label>
+                                    <input type="number" id="windSpeed" name="windSpeed" min="0" max="200" step="0.1" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="month">Month</label>
+                                    <select id="month" name="month" required>
+                                        <option value="">Select Month</option>
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                        <option value="4">April</option>
+                                        <option value="5">May</option>
+                                        <option value="6">June</option>
+                                        <option value="7">July</option>
+                                        <option value="8">August</option>
+                                        <option value="9">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">District</label>
+                                    <input type="text" id="district" name="district" placeholder="Enter your district" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="predict-btn">
+                                <i class="fas fa-search"></i>
+                                Predict Risk
+                            </button>
+                        </form>
+                        
+                        <!-- Loading Indicator -->
+                        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>Analyzing data...</p>
+                        </div>
+                        
+                        <!-- Result Display -->
+                        <div id="predictionResult" class="prediction-result" style="display: none;">
+                            <div class="result-content">
+                                <div class="result-icon"></div>
+                                <div class="result-text">
+                                    <h3 class="result-title"></h3>
+                                    <p class="result-message"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Widget -->
+                    <div class="weather-widget">
+                        <h3 class="widget-title">
+                            <i class="fas fa-cloud-sun"></i>
+                            Today's Weather
+                        </h3>
+                        <div class="weather-info">
+                            <div class="weather-main">
+                                <span class="weather-icon">☀️</span>
+                                <div class="weather-details">
+                                    <span class="temperature">28°C</span>
+                                    <span class="condition">Partly Cloudy</span>
+                                </div>
+                            </div>
+                            <div class="weather-stats">
+                                <div class="stat">
+                                    <span class="stat-label">Humidity</span>
+                                    <span class="stat-value">65%</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Wind</span>
+                                    <span class="stat-value">12 km/h</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="stat-label">Rainfall</span>
+                                    <span class="stat-value">0 mm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Tips -->
+                <div class="tips-section">
+                    <h3>🌱 Quick Farming Tips</h3>
+                    <div class="tips-grid">
+                        <div class="tip-card">
+                            <i class="fas fa-thermometer-half"></i>
+                            <h4>Monitor Temperature</h4>
+                            <p>Aphids thrive in warm weather (20-25°C). Monitor closely during these conditions.</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-tint"></i>
+                            <h4>Manage Humidity</h4>
+                            <p>High humidity (>70%) can increase pest activity. Ensure proper ventilation.</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-leaf"></i>
+                            <h4>Natural Solutions</h4>
+                            <p>Neem oil and soap solutions are effective organic pest control methods.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FarmAssist | Sustainable Farming with AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

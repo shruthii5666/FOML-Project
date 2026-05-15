@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesticide Scheduler - FarmAssist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🌿</span>
+                <span class="logo-text">FarmAssist</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="scheduler.html" class="nav-link active">Scheduler</a>
+                </li>
+                <li class="nav-item">
+                    <a href="alerts.html" class="nav-link">Alerts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <section class="page-header">
+            <div class="container">
+                <h1 class="page-title">
+                    <i class="fas fa-calendar-alt"></i>
+                    Pesticide Scheduler
+                </h1>
+                <p class="page-subtitle">Plan and manage your crop protection activities</p>
+            </div>
+        </section>
+
+        <section class="scheduler-section">
+            <div class="container">
+                <div class="scheduler-grid">
+                    <!-- Add Schedule Form -->
+                    <div class="schedule-form-card">
+                        <h2 class="card-title">
+                            <i class="fas fa-plus-circle"></i>
+                            Add New Schedule
+                        </h2>
+                        
+                        <form id="scheduleForm" class="schedule-form">
+                            <div class="form-group">
+                                <label for="cropName">Crop Name</label>
+                                <input type="text" id="cropName" name="cropName" placeholder="e.g., Tomatoes, Rice, Wheat" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="pesticideType">Pesticide Type</label>
+                                <select id="pesticideType" name="pesticideType" required>
+                                    <option value="">Select Pesticide Type</option>
+                                    <option value="Neem Oil">Neem Oil</option>
+                                    <option value="Organic Spray">Organic Spray</option>
+                                    <option value="Chemical Pesticide">Chemical Pesticide</option>
+                                    <option value="Soap Solution">Soap Solution</option>
+                                    <option value="Pyrethrin Spray">Pyrethrin Spray</option>
+                                    <option value="Horticultural Oil">Horticultural Oil</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="scheduleDateTime">Date & Time</label>
+                                <input type="datetime-local" id="scheduleDateTime" name="scheduleDateTime" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="notes">Notes</label>
+                                <textarea id="notes" name="notes" rows="3" placeholder="Additional instructions or observations..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="add-schedule-btn">
+                                <i class="fas fa-calendar-plus"></i>
+                                Add Schedule
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Schedule Summary -->
+                    <div class="schedule-summary-card">
+                        <h3 class="card-title">
+                            <i class="fas fa-chart-pie"></i>
+                            Schedule Summary
+                        </h3>
+                        <div class="summary-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="upcomingCount">0</div>
+                                <div class="stat-label">Upcoming</div>
+                                <div class="stat-indicator upcoming"></div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="todayCount">0</div>
+                                <div class="stat-label">Today</div>
+                                <div class="stat-indicator today"></div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="pastCount">0</div>
+                                <div class="stat-label">Completed</div>
+                                <div class="stat-indicator past"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedules List -->
+                <div class="schedules-section">
+                    <div class="schedules-header">
+                        <h2>
+                            <i class="fas fa-list"></i>
+                            Your Schedules
+                        </h2>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                            <button class="filter-btn" data-filter="today">Today</button>
+                            <button class="filter-btn" data-filter="past">Past</button>
+                        </div>
+                    </div>
+                    
+                    <div id="schedulesList" class="schedules-list">
+                        <div class="no-schedules" id="noSchedules">
+                            <i class="fas fa-calendar-times"></i>
+                            <h3>No schedules found</h3>
+                            <p>Add your first schedule to get started with crop protection planning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirm Deletion</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this schedule?</p>
+                <p><strong id="deleteScheduleInfo"></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelDelete" class="btn btn-secondary">Cancel</button>
+                <button id="confirmDelete" class="btn btn-danger">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 FarmAssist | Sustainable Farming with AI</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
